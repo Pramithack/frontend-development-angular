@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo-Class Selectors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <p class="eyebrow">CSS / 04</p>
+        <h1>Pseudo-Class Selectors</h1>
+        <p class="intro">Pseudo-classes select elements in a particular state or position.</p>
+    </header>
+
+    <main>
+        <section class="lesson-section">
+            <h2>Visited</h2>
+            <p><code>:visited</code> matches a link that is already in your browsing history.</p>
+            <pre><code>.visited-demo a:link {
+    color: #16735d;
+}
+
+.visited-demo a:visited {
+    color: #a64f2f;
+}</code></pre>
+            <p class="visited-demo"><a href="#visited-destination">Click this link, then return to see its visited color.</a></p>
+            <p id="visited-destination">This is the link destination.</p>
+            <p class="note">Browsers limit the styles available to <code>:visited</code> to protect browsing history privacy.</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Hover</h2>
+            <p><code>:hover</code> matches an element while the pointer is over it.</p>
+            <pre><code>.hover-button:hover {
+    background: #164b42;
+    color: white;
+}</code></pre>
+            <button class="hover-button" type="button">Point to this button</button>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Focus</h2>
+            <p><code>:focus</code> matches an element selected for keyboard or pointer input.</p>
+            <pre><code>.name-input:focus {
+    outline: 3px solid #d26b43;
+}</code></pre>
+            <label for="name">Your name</label>
+            <input class="name-input" id="name" name="name" type="text" placeholder="Click or tab here">
+        </section>
+
+        <section class="lesson-section">
+            <h2>Checked</h2>
+            <p><code>:checked</code> matches a selected checkbox or radio button.</p>
+            <pre><code>.task-input:checked + span {
+    color: #16735d;
+    text-decoration: line-through;
+}</code></pre>
+            <label class="task-label">
+                <input class="task-input" type="checkbox">
+                <span>Check this task</span>
+            </label>
+        </section>
+
+        <section class="lesson-section">
+            <h2>First child and nth child</h2>
+            <p><code>:first-child</code> selects the first child. <code>:nth-child(2)</code> selects the second.</p>
+            <pre><code>.fruit-list li:first-child {
+    font-weight: bold;
+}
+
+.fruit-list li:nth-child(2) {
+    color: #a64f2f;
+}</code></pre>
+            <ul class="fruit-list">
+                <li>First item: bold</li>
+                <li>Second item: colored</li>
+                <li>Third item: unchanged</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Not</h2>
+            <p><code>:not()</code> matches elements that do not match the selector inside its parentheses.</p>
+            <pre><code>.status-list li:not(.complete) {
+    border-left: 3px solid #d26b43;
+}</code></pre>
+            <ul class="status-list">
+                <li class="complete">Completed item</li>
+                <li>Incomplete item</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Active and focus within</h2>
+            <p><code>:active</code> matches an element while it is being activated. <code>:focus-within</code> matches a container when one of its descendants has focus.</p>
+            <pre><code>.hover-button:active {
+    transform: translateY(2px);
+}
+
+.focus-group:focus-within {
+    border-color: #16735d;
+}</code></pre>
+            <fieldset class="focus-group">
+                <legend>Focus inside this group</legend>
+                <label for="focus-email">Email</label>
+                <input id="focus-email" type="email" placeholder="name@example.com">
+            </fieldset>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Form states</h2>
+            <p>Form pseudo-classes can match required, optional, valid, invalid, enabled, disabled, read-only, read-write, placeholder-visible, and in-range controls.</p>
+            <pre><code>.form-demo input:enabled { color: #23313b; }
+.form-demo input:required { border-left: 3px solid #d26b43; }
+.form-demo input:optional { border-left: 3px solid #16735d; }
+.form-demo input:placeholder-shown { border-style: dashed; }
+.form-demo input:read-only { background: #eef1ef; }
+.form-demo input:read-write { box-shadow: inset 0 0 0 1px #829391; }
+.form-demo input:valid { background: #e7f2eb; }
+.form-demo input:invalid:not(:placeholder-shown) { background: #f9e8e2; }
+.form-demo input:in-range { outline: 1px solid #16735d; }
+.form-demo input:out-of-range { border-color: #a64f2f; }
+.form-demo input:disabled { opacity: 0.6; }</code></pre>
+            <form class="form-demo">
+                <label for="email-address">Required email</label>
+                <input id="email-address" type="email" placeholder="name@example.com" required>
+                <label for="nickname">Optional nickname</label>
+                <input id="nickname" type="text" placeholder="Optional">
+                <label for="range-value">Number from 1 to 10</label>
+                <input id="range-value" type="number" min="1" max="10" value="12">
+                <label for="read-only-value">Read-only field</label>
+                <input id="read-only-value" type="text" value="Cannot be edited" readonly>
+                <label class="disabled-label" for="account-status">Disabled field</label>
+                <input id="account-status" type="text" value="Read only for this demo" disabled>
+            </form>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Structural and document selectors</h2>
+            <p><code>:last-child</code> selects the last child, <code>:nth-of-type()</code> counts matching element types, <code>:nth-last-child()</code> counts from the end, <code>:only-child</code> and <code>:only-of-type</code> select a sole child or type, and <code>:empty</code> matches elements with no children. <code>:root</code> selects the document root, and <code>:lang()</code> matches a language.</p>
+:root { --document-accent: #16735d; }
+:lang(fr) { font-style: italic; }
+.structure-list li:last-child { font-style: italic; }
+.structure-list li:nth-of-type(2) { color: #a64f2f; }
+.structure-list li:nth-last-child(2) { text-decoration: underline; }
+.solo-item:only-child { font-weight: bold; }
+.solo-item:only-of-type { color: #16735d; }
+.empty-example:empty { min-height: 2rem; }</code></pre>
+            <ul class="structure-list">
+                <li>First row</li>
+                <li>Second row</li>
+                <li>Last row</li>
+            </ul>
+            <div class="solo-container">
+                <p class="solo-item">This is the only child in its container.</p>
+            </div>
+            <div class="empty-example" aria-hidden="true"></div>
+            <p class="root-demo">This text uses a custom property declared with :root.</p>
+            <p lang="fr">Bonjour, this text matches the French language selector.</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Target</h2>
+            <p><code>:target</code> matches the element whose ID is named in the current URL fragment.</p>
+            <pre><code>#target-example:target {
+    background: #dcefe7;
+}</code></pre>
+            <p><a href="#target-example">Jump to the target example</a></p>
+            <p id="target-example" class="target-example">This paragraph is highlighted when its fragment is active.</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Logical selectors</h2>
+            <p><code>:is()</code> groups matching selectors, <code>:where()</code> groups them with zero specificity, and <code>:has()</code> matches an element based on its descendants or related elements.</p>
+            <pre><code>.message:is(.warning, .error) { font-weight: bold; }
+:where(.logical-demo h3, .logical-demo p) { margin-block: 0.5rem; }
+.card:has(input:checked) { border-left: 3px solid #16735d; }</code></pre>
+            <div class="logical-demo">
+                <p class="message warning">This warning matches :is().</p>
+                <article class="card">
+                    <h3>A card with a checkbox</h3>
+                    <label><input type="checkbox"> Select this card</label>
+                    <p>The card responds to the checked state inside it.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

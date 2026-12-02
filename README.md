@@ -3,7 +3,7 @@ A practical frontend learning repository covering the foundations of web develop
 ## Repository Structure
 
 - `html/` - Small HTML examples covering document structure, headings, formatting, forms, lists, tables, images, and semantic tags.
-- `css/` - CSS exercises and styling practice.
+- `css/` - CSS exercises and styling practice, including `css/04-pseudo-class-selectors/`.
 - `javascript/` - JavaScript exercises and examples.
 - `notes/` - Study notes covering HTML basics, elements, document structure, and formatting.
 
@@ -18,7 +18,7 @@ No build step or package installation is currently required for the HTML example
 ## Suggested Learning Path
 
 1. Read the related notes in `notes/`.
-2. Open the matching example in `html/`.
+2. Open the matching example in `html/`, or explore `css/04-pseudo-class-selectors/index.html`.
 3. Modify the markup and observe the result in a browser.
 4. Continue with CSS and JavaScript practice as those sections grow.
 

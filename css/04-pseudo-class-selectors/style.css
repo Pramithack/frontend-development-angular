@@ -1,0 +1,283 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    color: #23313b;
+    background: #f4f7f5;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+.page-header {
+    padding: 2rem 0 1.5rem;
+    border-bottom: 3px solid #d5e4dc;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #16735d;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+h1,
+h2 {
+    color: #164b42;
+}
+
+h1 {
+    margin: 0.25rem 0;
+    font-size: 3rem;
+    line-height: 1.1;
+}
+
+.intro {
+    max-width: 38rem;
+    margin-bottom: 0;
+    font-size: 1.15rem;
+}
+
+.lesson-section {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #d5e4dc;
+}
+
+.lesson-section h2 {
+    margin-top: 0;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid #d26b43;
+    background: #fff;
+    color: #263b45;
+    font-size: 0.95rem;
+}
+
+.visited-demo a:link {
+    color: #16735d;
+}
+
+.visited-demo a:visited {
+    color: #a64f2f;
+}
+
+.visited-demo a:hover {
+    text-decoration-thickness: 3px;
+}
+
+.visited-demo a:focus-visible {
+    outline: 2px solid #d26b43;
+    outline-offset: 3px;
+}
+
+.hover-button {
+    padding: 0.7rem 1rem;
+    border: 2px solid #164b42;
+    background: #fff;
+    color: #164b42;
+    font: inherit;
+    cursor: pointer;
+}
+
+.hover-button:hover {
+    background: #164b42;
+    color: #fff;
+}
+
+.hover-button:active {
+    transform: translateY(2px);
+}
+
+.name-input {
+    display: block;
+    width: min(100%, 22rem);
+    margin-top: 0.5rem;
+    padding: 0.7rem;
+    border: 1px solid #829391;
+    font: inherit;
+}
+
+.name-input:focus {
+    outline: 3px solid #d26b43;
+    outline-offset: 2px;
+}
+
+.task-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.task-input:checked + span {
+    color: #16735d;
+    text-decoration: line-through;
+}
+
+.fruit-list li:first-child {
+    font-weight: bold;
+}
+
+.fruit-list li:nth-child(2) {
+    color: #a64f2f;
+}
+
+.status-list li {
+    margin: 0.5rem 0;
+    padding: 0.4rem 0.7rem;
+}
+
+.status-list li:not(.complete) {
+    border-left: 3px solid #d26b43;
+}
+
+.focus-group,
+.form-demo {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 24rem;
+    padding: 1rem;
+    border: 1px solid #829391;
+}
+
+.focus-group:focus-within {
+    border-color: #16735d;
+    box-shadow: 0 0 0 2px #dcefe7;
+}
+
+.focus-group input,
+.form-demo input {
+    min-width: 0;
+    padding: 0.6rem;
+    border: 1px solid #829391;
+    font: inherit;
+}
+
+.form-demo input:required {
+    border-left: 3px solid #d26b43;
+}
+
+.form-demo input:enabled {
+    color: #23313b;
+}
+
+.form-demo input:optional {
+    border-left: 3px solid #16735d;
+}
+
+.form-demo input:placeholder-shown {
+    border-style: dashed;
+}
+
+.form-demo input:read-only {
+    background: #eef1ef;
+}
+
+.form-demo input:read-write {
+    box-shadow: inset 0 0 0 1px #829391;
+}
+
+.form-demo input:valid {
+    background: #e7f2eb;
+}
+
+.form-demo input:invalid:not(:placeholder-shown) {
+    background: #f9e8e2;
+}
+
+.form-demo input:in-range {
+    outline: 1px solid #16735d;
+}
+
+.form-demo input:out-of-range {
+    border-color: #a64f2f;
+}
+
+.form-demo input:disabled {
+    opacity: 0.6;
+}
+
+.structure-list li:last-child {
+    font-style: italic;
+}
+
+.structure-list li:nth-of-type(2) {
+    color: #a64f2f;
+}
+
+.structure-list li:nth-last-child(2) {
+    text-decoration: underline;
+}
+
+.solo-item:only-child {
+    font-weight: bold;
+}
+
+.solo-item:only-of-type {
+    color: #16735d;
+}
+
+.empty-example:empty {
+    min-height: 2rem;
+    border: 1px dashed #829391;
+}
+
+.target-example:target {
+    padding: 0.75rem;
+    background: #dcefe7;
+}
+
+.message:is(.warning, .error) {
+    font-weight: bold;
+}
+
+:where(.logical-demo h3, .logical-demo p) {
+    margin-block: 0.5rem;
+}
+
+.card {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+    max-width: 20rem;
+    padding: 0.75rem;
+    border: 1px solid #d5e4dc;
+}
+
+.card:has(input:checked) {
+    border-left: 3px solid #16735d;
+}
+
+.solo-container {
+    padding: 0.5rem;
+    border: 1px solid #d5e4dc;
+}
+
+.solo-container p {
+    margin: 0;
+}
+
+:root {
+    --document-accent: #16735d;
+}
+
+.root-demo {
+    color: var(--document-accent);
+}
+
+[lang="fr"] {
+    font-style: italic;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.4rem;
+    }
+}
