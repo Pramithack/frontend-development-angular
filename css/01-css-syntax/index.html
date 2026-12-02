@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Syntax Basics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <p class="eyebrow">CSS / 01</p>
+        <h1>CSS Syntax</h1>
+        <p class="intro">CSS rules select HTML elements and describe how they should look.</p>
+    </header>
+
+    <main>
+        <section class="lesson-section">
+            <h2>A CSS rule</h2>
+            <p>A rule contains a selector and a declaration block. Each declaration pairs a property with a value.</p>
+            <pre><code>p {
+    color: steelblue;
+    font-size: 1.1rem;
+}</code></pre>
+            <p class="note">The colon separates a property from its value. End each declaration with a semicolon.</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Common selectors</h2>
+            <p>Selectors can target elements by tag, class, or ID. A comma lets one rule target several selectors.</p>
+            <pre><code>h2 { color: teal; }        /* element */
+.notice { padding: 1rem; } /* class */
+#featured { border: 2px solid; } /* ID */
+h1, h2 { font-family: Georgia, serif; } /* group */</code></pre>
+            <div class="selector-demo">
+                <p class="notice">This paragraph is selected by its class.</p>
+                <p id="featured">This paragraph is selected by its ID.</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Comments</h2>
+            <p>Use comments to leave notes in a stylesheet. The browser ignores them.</p>
+            <pre><code>/* This is a CSS comment */</code></pre>
+        </section>
+    </main>
+</body>
+</html>

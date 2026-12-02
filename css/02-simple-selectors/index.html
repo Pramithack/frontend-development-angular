@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Simple Selectors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <p class="eyebrow">CSS / 02</p>
+        <h1>Simple Selectors</h1>
+        <p class="intro">Selectors choose which HTML elements a CSS rule will style.</p>
+    </header>
+
+    <main>
+        <section class="lesson-section">
+            <h2>Universal selector</h2>
+            <p>The asterisk matches every element on the page.</p>
+            <pre><code>* {
+    box-sizing: border-box;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Type selector</h2>
+            <p>A type selector matches every element with that HTML tag.</p>
+            <pre><code>strong {
+    color: teal;
+}</code></pre>
+            <p class="type-demo"><strong>This strong text is selected by its tag.</strong></p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Class selector</h2>
+            <p>A class selector starts with a dot and can be reused on many elements.</p>
+            <pre><code>.highlight {
+    background: #dcefe7;
+}</code></pre>
+            <p class="highlight">This paragraph has the highlight class.</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>ID selector</h2>
+            <p>An ID selector starts with a hash and should identify one unique element.</p>
+            <pre><code>#featured {
+    border-left: 3px solid coral;
+}</code></pre>
+            <p id="featured">This paragraph has the featured ID.</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Attribute selector</h2>
+            <p>An attribute selector matches elements with a specified attribute or attribute value.</p>
+            <pre><code>[data-kind="example"] {
+    font-weight: bold;
+}</code></pre>
+            <p data-kind="example">This paragraph matches the data-kind attribute selector.</p>
+        </section>
+    </main>
+</body>
+</html>

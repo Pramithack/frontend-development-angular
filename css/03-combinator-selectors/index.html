@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Combinator Selectors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <p class="eyebrow">CSS / 03</p>
+        <h1>Combinator Selectors</h1>
+        <p class="intro">Combinators select elements based on their relationship to other elements.</p>
+    </header>
+
+    <main>
+        <section class="lesson-section">
+            <h2>Descendant combinator</h2>
+            <p>A space selects matching elements anywhere inside another element.</p>
+            <pre><code>.descendant-example p {
+    color: #16735d;
+}</code></pre>
+            <div class="demo descendant-example">
+                <p>This paragraph is inside the example container.</p>
+                <div>
+                    <p>This nested paragraph is also a descendant.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Child combinator</h2>
+            <p>The greater-than sign selects only direct children, not deeper nested elements.</p>
+            <pre><code>.child-example &gt; p {
+    color: #a64f2f;
+}</code></pre>
+            <div class="demo child-example">
+                <p>This is a direct child paragraph.</p>
+                <div>
+                    <p>This paragraph is nested deeper, so it is not selected.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Adjacent sibling combinator</h2>
+            <p>The plus sign selects the matching element immediately after another element, when both share a parent.</p>
+            <pre><code>.adjacent-heading + p {
+    background: #dcefe7;
+}</code></pre>
+            <div class="demo">
+                <h3 class="adjacent-heading">Heading</h3>
+                <p>This paragraph immediately follows the heading.</p>
+                <p>This paragraph does not immediately follow the heading.</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>General sibling combinator</h2>
+            <p>The tilde selects matching siblings that come after an element and share the same parent.</p>
+            <pre><code>.general-heading ~ p {
+    border-left: 3px solid #d26b43;
+}</code></pre>
+            <div class="demo">
+                <h3 class="general-heading">Heading</h3>
+                <p>This paragraph follows the heading.</p>
+                <div>A different element between the paragraphs.</div>
+                <p>This paragraph also follows the heading.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
